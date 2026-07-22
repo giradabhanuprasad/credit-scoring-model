@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  # ── PostgreSQL ─────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: creditscore_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB:       creditscore
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── FastAPI Backend ────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: creditscore_api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL:      postgresql+asyncpg://postgres:password@postgres:5432/creditscore
+      DATABASE_URL_SYNC: postgresql://postgres:password@postgres:5432/creditscore
+      SECRET_KEY:        ${SECRET_KEY:-change-in-production}
+      DEBUG:             "false"
+      ENVIRONMENT:       production
+      CORS_ORIGINS:      '["http://localhost:5173","http://localhost"]'
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app/ml/models/saved:/app/app/ml/models/saved
+
+  # ── React Frontend (dev) ───────────────────────────────────────────────────
+  frontend:
+    image: node:20-alpine
+    container_name: creditscore_ui
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+
+volumes:
+  pg_data:

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy-950: #05070f;
+    --navy-900: #0a0f1e;
+    --navy-800: #111827;
+    --navy-700: #1e2d4a;
+    --navy-600: #2a3d5c;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+  }
+
+  body {
+    @apply bg-[#0a0f1e] text-slate-100 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  * { @apply border-slate-700; }
+}
+
+@layer components {
+  .card {
+    @apply bg-[#111827] border border-slate-700/50 rounded-xl p-6 shadow-xl;
+  }
+  .input-field {
+    @apply w-full bg-[#0a0f1e] border border-slate-600 rounded-lg px-4 py-2.5
+           text-slate-100 placeholder-slate-500 text-sm
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+           transition-colors duration-150;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5
+           bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm
+           rounded-lg transition-all duration-150 disabled:opacity-50
+           disabled:cursor-not-allowed active:scale-95;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5
+           bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium text-sm
+           rounded-lg transition-all duration-150 active:scale-95;
+  }
+  .label {
+    @apply block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wide;
+  }
+  .score-ring {
+    @apply rounded-full flex items-center justify-center font-black;
+    background: conic-gradient(var(--score-color) var(--score-deg), #1e2d4a 0deg);
+  }
+}
+
+/* Score gauge animation */
+@keyframes score-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-score { animation: score-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }

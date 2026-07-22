@@ -1,0 +1,136 @@
+{
+  "features": [
+    "age",
+    "annual_income",
+    "employment_years",
+    "num_credit_lines",
+    "credit_utilization",
+    "num_late_payments",
+    "num_derogatory_marks",
+    "total_debt",
+    "monthly_expenses",
+    "savings_balance",
+    "num_credit_inquiries",
+    "loan_to_income_ratio",
+    "debt_to_income_ratio",
+    "payment_history_score",
+    "credit_age_months",
+    "num_accounts",
+    "savings_buffer_months",
+    "composite_risk_score",
+    "credit_health_index",
+    "monthly_debt_burden"
+  ],
+  "base_features": [
+    "age",
+    "annual_income",
+    "employment_years",
+    "num_credit_lines",
+    "credit_utilization",
+    "num_late_payments",
+    "num_derogatory_marks",
+    "total_debt",
+    "monthly_expenses",
+    "savings_balance",
+    "num_credit_inquiries",
+    "loan_to_income_ratio",
+    "debt_to_income_ratio",
+    "payment_history_score",
+    "credit_age_months",
+    "num_accounts"
+  ],
+  "feature_importance": {
+    "payment_history_score": 0.33017,
+    "composite_risk_score": 0.31002,
+    "loan_to_income_ratio": 0.05836,
+    "num_derogatory_marks": 0.05746,
+    "monthly_debt_burden": 0.05534,
+    "credit_health_index": 0.05327,
+    "num_late_payments": 0.03145,
+    "total_debt": 0.01862,
+    "credit_utilization": 0.01484,
+    "credit_age_months": 0.01156,
+    "annual_income": 0.01019,
+    "debt_to_income_ratio": 0.00917,
+    "employment_years": 0.00794,
+    "monthly_expenses": 0.00631,
+    "age": 0.005,
+    "num_credit_lines": 0.00482,
+    "num_accounts": 0.00441,
+    "savings_balance": 0.00403,
+    "num_credit_inquiries": 0.00369,
+    "savings_buffer_months": 0.00338
+  },
+  "metrics": {
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "accuracy": 0.9503,
+      "precision": 0.8877,
+      "recall": 0.9173,
+      "f1_score": 0.9023,
+      "roc_auc": 0.9907,
+      "confusion_matrix": [
+        [
+          2163,
+          87
+        ],
+        [
+          62,
+          688
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n           0       0.97      0.96      0.97      2250\n           1       0.89      0.92      0.90       750\n\n    accuracy                           0.95      3000\n   macro avg       0.93      0.94      0.93      3000\nweighted avg       0.95      0.95      0.95      3000\n",
+      "cv_auc_mean": 0.9958,
+      "cv_auc_std": 0.0005
+    },
+    "decision_tree": {
+      "model": "decision_tree",
+      "accuracy": 0.9273,
+      "precision": 0.8308,
+      "recall": 0.8907,
+      "f1_score": 0.8597,
+      "roc_auc": 0.9654,
+      "confusion_matrix": [
+        [
+          2114,
+          136
+        ],
+        [
+          82,
+          668
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n           0       0.96      0.94      0.95      2250\n           1       0.83      0.89      0.86       750\n\n    accuracy                           0.93      3000\n   macro avg       0.90      0.92      0.91      3000\nweighted avg       0.93      0.93      0.93      3000\n",
+      "cv_auc_mean": 0.9749,
+      "cv_auc_std": 0.0048
+    },
+    "random_forest": {
+      "model": "random_forest",
+      "accuracy": 0.945,
+      "precision": 0.8589,
+      "recall": 0.9333,
+      "f1_score": 0.8946,
+      "roc_auc": 0.9877,
+      "confusion_matrix": [
+        [
+          2135,
+          115
+        ],
+        [
+          50,
+          700
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n           0       0.98      0.95      0.96      2250\n           1       0.86      0.93      0.89       750\n\n    accuracy                           0.94      3000\n   macro avg       0.92      0.94      0.93      3000\nweighted avg       0.95      0.94      0.95      3000\n",
+      "cv_auc_mean": 0.9943,
+      "cv_auc_std": 0.0006
+    }
+  },
+  "best_model": "logistic_regression",
+  "version": "1.0.0",
+  "dataset_stats": {
+    "n_samples": 15000,
+    "default_rate": 0.25,
+    "n_features": 20
+  }
+}
